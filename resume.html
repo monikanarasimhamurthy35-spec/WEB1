@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build, preview, and print a responsive student resume.">
+  <title>Resume Builder | Resume &amp; Bio-data</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html">Resume<span>&amp;</span>Bio</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="page-title-row">
+      <div>
+        <p class="eyebrow">BCSL504 · RESUME BUILDER</p>
+        <h1>Build your <span class="accent-text">resume</span></h1>
+        <p class="page-lead">Enter your details in steps. Your document updates as you type.</p>
+      </div>
+    </section>
+
+    <div class="builder-layout" data-builder="resume">
+      <section class="wizard-panel" aria-label="Resume form">
+        <div class="wizard-heading">
+          <div>
+            <p class="eyebrow">STEP <span data-current-step>1</span> OF 3</p>
+            <h2 data-step-heading>Personal Details</h2>
+          </div>
+          <span class="step-count" data-step-count>1 / 3</span>
+        </div>
+        <progress class="wizard-progress" value="1" max="3" aria-label="Resume completion progress" data-step-progress></progress>
+        <ol class="step-indicators" aria-label="Resume builder steps">
+          <li><button type="button" data-step-link="0" aria-current="step">1. Personal</button></li>
+          <li><button type="button" data-step-link="1">2. Education &amp; Skills</button></li>
+          <li><button type="button" data-step-link="2">3. Experience &amp; More</button></li>
+        </ol>
+
+        <form class="builder-form" novalidate>
+          <section class="wizard-step" data-step-panel="0" data-step-title="Personal Details">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="resume-full-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="resume-full-name" type="text" data-profile-field="fullName" autocomplete="name" placeholder="e.g. Alex Kumar" required>
+              </div>
+              <div class="form-field">
+                <label for="resume-headline">Professional headline</label>
+                <input id="resume-headline" type="text" data-profile-field="headline" placeholder="e.g. Computer Science Student">
+              </div>
+              <div class="form-field">
+                <label for="resume-email">Email <span aria-hidden="true">*</span></label>
+                <input id="resume-email" type="email" data-profile-field="email" autocomplete="email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-field">
+                <label for="resume-phone">Phone</label>
+                <input id="resume-phone" type="tel" data-profile-field="phone" autocomplete="tel" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="resume-location">Location</label>
+                <input id="resume-location" type="text" data-profile-field="location" autocomplete="address-level2" placeholder="City, State">
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="resume-photo">Profile photo</label>
+                <input id="resume-photo" type="file" accept="image/png,image/jpeg,image/webp" data-profile-photo>
+                <small class="field-help">PNG, JPG, or WebP; maximum 1 MB. The image stays in this browser.</small>
+                <button class="text-button" type="button" data-remove-photo>Remove photo</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="wizard-step" data-step-panel="1" data-step-title="Education &amp; Skills" hidden>
+            <div class="repeat-section">
+              <div class="repeat-heading">
+                <div><h3>Education</h3><p>Add your qualifications, newest first.</p></div>
+                <button class="button button-secondary button-small" type="button" data-add-item="education">Add education</button>
+              </div>
+              <div class="repeat-list" data-repeat-list="education"></div>
+            </div>
+            <div class="repeat-section">
+              <div class="repeat-heading">
+                <div><h3>Technical skills</h3><p>Add a skill and choose your proficiency.</p></div>
+                <button class="button button-secondary button-small" type="button" data-add-item="skills">Add skill</button>
+              </div>
+              <div class="repeat-list" data-repeat-list="skills"></div>
+            </div>
+          </section>
+
+          <section class="wizard-step" data-step-panel="2" data-step-title="Experience &amp; More" hidden>
+            <div class="form-field form-field-wide">
+              <label for="resume-objective">Career objective</label>
+              <textarea id="resume-objective" rows="3" data-profile-field="objective" placeholder="Briefly describe your career goal and strengths."></textarea>
+            </div>
+            <div class="repeat-section">
+              <div class="repeat-heading">
+                <div><h3>Experience</h3><p>Include internships, work, or relevant activities.</p></div>
+                <button class="button button-secondary button-small" type="button" data-add-item="experience">Add experience</button>
+              </div>
+              <div class="repeat-list" data-repeat-list="experience"></div>
+            </div>
+            <div class="repeat-section">
+              <div class="repeat-heading">
+                <div><h3>Projects</h3><p>Describe your projects and the tools you used.</p></div>
+                <button class="button button-secondary button-small" type="button" data-add-item="projects">Add project</button>
+              </div>
+              <div class="repeat-list" data-repeat-list="projects"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="resume-achievements">Achievements</label>
+                <textarea id="resume-achievements" rows="3" data-profile-field="achievements" placeholder="Awards, certifications, or accomplishments"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="resume-hobbies">Hobbies</label>
+                <textarea id="resume-hobbies" rows="3" data-profile-field="hobbies" placeholder="e.g. Reading, volunteering"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <p class="wizard-error" data-wizard-error role="alert" aria-live="polite" hidden></p>
+          <div class="wizard-actions">
+            <button class="button button-secondary" type="button" data-previous hidden>Previous</button>
+            <button class="button button-primary" type="button" data-next>Next</button>
+            <button class="button button-secondary" type="button" data-save hidden>Save details</button>
+            <button class="text-button reset-button" type="button" data-reset>Reset builder</button>
+          </div>
+          <p class="save-status" data-save-status role="status">Your changes are saved in this browser.</p>
+        </form>
+      </section>
+
+      <aside class="preview-panel" aria-label="Live resume preview">
+        <div class="preview-toolbar">
+          <label for="resume-template">Template</label>
+          <select id="resume-template" data-template-select>
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+          </select>
+          <button class="button button-secondary button-small" type="button" data-edit>Continue editing</button>
+          <button class="button button-secondary button-small print-action" type="button">Print</button>
+          <button class="button button-primary button-small pdf-action" type="button" title="Choose Save as PDF in the print dialog">Save as PDF</button>
+        </div>
+        <p class="pdf-help">For a PDF, choose <strong>Save as PDF</strong> in your browser's print destination.</p>
+
+        <article class="document template-classic" data-document>
+          <header class="document-header">
+            <div class="document-portrait">
+              <div class="portrait-placeholder" data-photo-placeholder>YN</div>
+              <img alt="Profile photo" data-photo-preview hidden>
+            </div>
+            <div class="document-heading">
+              <h2 data-preview-field="fullName">Your Name</h2>
+              <p data-preview-field="headline">Professional headline</p>
+              <div class="document-contact">
+                <span data-preview-field="email">Email</span>
+                <span data-preview-field="phone">Phone</span>
+                <span data-preview-field="location">Location</span>
+              </div>
+            </div>
+          </header>
+          <div class="document-body">
+            <section class="document-section">
+              <h3>Career Objective</h3>
+              <p class="pre-line" data-preview-field="objective">Your career objective will appear here.</p>
+            </section>
+            <section class="document-section">
+              <h3>Education</h3>
+              <div data-preview-list="education"><p class="preview-empty">Add education details to see them here.</p></div>
+            </section>
+            <section class="document-section">
+              <h3>Technical Skills</h3>
+              <div data-preview-list="skills"><p class="preview-empty">Add skills to see them here.</p></div>
+            </section>
+            <section class="document-section">
+              <h3>Experience</h3>
+              <div data-preview-list="experience"><p class="preview-empty">Add experience to see it here.</p></div>
+            </section>
+            <section class="document-section">
+              <h3>Projects</h3>
+              <div data-preview-list="projects"><p class="preview-empty">Add projects to see them here.</p></div>
+            </section>
+            <section class="document-section">
+              <h3>Achievements</h3>
+              <p class="pre-line" data-preview-field="achievements">Not provided</p>
+            </section>
+            <section class="document-section">
+              <h3>Hobbies</h3>
+              <p class="pre-line" data-preview-field="hobbies">Not provided</p>
+            </section>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span class="current-year"></span> Resume &amp; Bio-data Builder</p>
+      <p>BCSL504 Web Technology Lab</p>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
