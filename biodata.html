@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal and educational details in a student bio-data format.">
+  <title>Bio-data | Resume &amp; Bio-data</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html">Resume<span>&amp;</span>Bio</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html" aria-current="page">Bio-data</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="page-title-row">
+      <div>
+        <p class="eyebrow">BCSL504 · BIO-DATA BUILDER</p>
+        <h1>Build your <span class="accent-text">bio-data</span></h1>
+        <p class="page-lead">Complete each step and see your personal document update live.</p>
+      </div>
+    </section>
+
+    <div class="builder-layout" data-builder="biodata">
+      <section class="wizard-panel" aria-label="Bio-data form">
+        <div class="wizard-heading">
+          <div>
+            <p class="eyebrow">STEP <span data-current-step>1</span> OF 3</p>
+            <h2 data-step-heading>Personal Details</h2>
+          </div>
+          <span class="step-count" data-step-count>1 / 3</span>
+        </div>
+        <progress class="wizard-progress" value="1" max="3" aria-label="Bio-data completion progress" data-step-progress></progress>
+        <ol class="step-indicators" aria-label="Bio-data builder steps">
+          <li><button type="button" data-step-link="0" aria-current="step">1. Personal</button></li>
+          <li><button type="button" data-step-link="1">2. Family &amp; Contact</button></li>
+          <li><button type="button" data-step-link="2">3. Education &amp; Declaration</button></li>
+        </ol>
+
+        <form class="builder-form" novalidate>
+          <section class="wizard-step" data-step-panel="0" data-step-title="Personal Details">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bio-full-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="bio-full-name" type="text" data-profile-field="fullName" autocomplete="name" placeholder="e.g. Alex Kumar" required>
+              </div>
+              <div class="form-field">
+                <label for="bio-dob">Date of birth <span aria-hidden="true">*</span></label>
+                <input id="bio-dob" type="date" data-profile-field="dob" required>
+              </div>
+              <fieldset class="form-field form-field-wide choice-field">
+                <legend>Gender <span aria-hidden="true">*</span></legend>
+                <div class="choice-row">
+                  <label><input type="radio" name="bio-gender" value="Woman" data-profile-field="gender" required> Woman</label>
+                  <label><input type="radio" name="bio-gender" value="Man" data-profile-field="gender"> Man</label>
+                  <label><input type="radio" name="bio-gender" value="Non-binary" data-profile-field="gender"> Non-binary</label>
+                  <label><input type="radio" name="bio-gender" value="Prefer not to say" data-profile-field="gender"> Prefer not to say</label>
+                  <label><input type="radio" name="bio-gender" value="Other" data-profile-field="gender"> Other</label>
+                </div>
+                <label class="choice-other-label" for="bio-gender-other">Self-described gender</label>
+                <input class="choice-other" id="bio-gender-other" type="text" data-profile-field="genderOther" placeholder="If you selected Other, enter your gender">
+              </fieldset>
+              <div class="form-field">
+                <label for="bio-nationality">Nationality <span aria-hidden="true">*</span></label>
+                <input id="bio-nationality" type="text" data-profile-field="nationality" placeholder="e.g. Indian" required>
+              </div>
+              <div class="form-field">
+                <label for="bio-photo">Profile photo</label>
+                <input id="bio-photo" type="file" accept="image/png,image/jpeg,image/webp" data-profile-photo>
+                <small class="field-help">PNG, JPG, or WebP; maximum 1 MB. The image stays in this browser.</small>
+                <button class="text-button" type="button" data-remove-photo>Remove photo</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="wizard-step" data-step-panel="1" data-step-title="Family &amp; Contact" hidden>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bio-father">Father's name</label>
+                <input id="bio-father" type="text" data-profile-field="fatherName" placeholder="Father's full name">
+              </div>
+              <div class="form-field">
+                <label for="bio-mother">Mother's name</label>
+                <input id="bio-mother" type="text" data-profile-field="motherName" placeholder="Mother's full name">
+              </div>
+              <div class="form-field">
+                <label for="bio-marital-status">Marital status</label>
+                <select id="bio-marital-status" data-profile-field="maritalStatus">
+                  <option value="">Select an option</option>
+                  <option>Single</option><option>Married</option><option>Prefer not to say</option>
+                </select>
+              </div>
+              <fieldset class="form-field form-field-wide choice-field">
+                <legend>Languages known</legend>
+                <div class="choice-row">
+                  <label><input type="checkbox" value="Kannada" data-profile-field="languages"> Kannada</label>
+                  <label><input type="checkbox" value="English" data-profile-field="languages"> English</label>
+                  <label><input type="checkbox" value="Hindi" data-profile-field="languages"> Hindi</label>
+                  <label><input type="checkbox" value="Tamil" data-profile-field="languages"> Tamil</label>
+                  <label><input type="checkbox" value="Telugu" data-profile-field="languages"> Telugu</label>
+                  <label><input type="checkbox" value="Other" data-profile-field="languages"> Other</label>
+                </div>
+                <label class="choice-other-label" for="bio-language-other">Other language</label>
+                <input class="choice-other" id="bio-language-other" type="text" data-profile-field="otherLanguage" placeholder="Enter another language">
+              </fieldset>
+              <div class="form-field">
+                <label for="bio-email">Email <span aria-hidden="true">*</span></label>
+                <input id="bio-email" type="email" data-profile-field="email" autocomplete="email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-field">
+                <label for="bio-phone">Phone</label>
+                <input id="bio-phone" type="tel" data-profile-field="phone" autocomplete="tel" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="bio-address">Current address <span aria-hidden="true">*</span></label>
+                <textarea id="bio-address" rows="3" data-profile-field="address" autocomplete="street-address" placeholder="Street, city, state, postal code" required></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="wizard-step" data-step-panel="2" data-step-title="Education &amp; Declaration" hidden>
+            <div class="repeat-section">
+              <div class="repeat-heading">
+                <div><h3>Educational details</h3><p>Add your qualifications, newest first.</p></div>
+                <button class="button button-secondary button-small" type="button" data-add-item="education">Add education</button>
+              </div>
+              <div class="repeat-list" data-repeat-list="education"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bio-place">Place</label>
+                <input id="bio-place" type="text" data-profile-field="place" placeholder="City">
+              </div>
+              <div class="form-field">
+                <label for="bio-declaration-date">Declaration date</label>
+                <input id="bio-declaration-date" type="date" data-profile-field="declarationDate">
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="bio-signature">Signature / name</label>
+                <input id="bio-signature" type="text" data-profile-field="signature" placeholder="Enter your name">
+              </div>
+              <div class="form-field form-field-wide choice-field">
+                <label class="declaration-check"><input type="checkbox" data-profile-field="confirmed" required> I declare that the information provided is true and correct. <span aria-hidden="true">*</span></label>
+              </div>
+            </div>
+          </section>
+
+          <p class="wizard-error" data-wizard-error role="alert" aria-live="polite" hidden></p>
+          <div class="wizard-actions">
+            <button class="button button-secondary" type="button" data-previous hidden>Previous</button>
+            <button class="button button-primary" type="button" data-next>Next</button>
+            <button class="button button-secondary" type="button" data-save hidden>Save details</button>
+            <button class="text-button reset-button" type="button" data-reset>Reset builder</button>
+          </div>
+          <p class="save-status" data-save-status role="status">Your changes are saved in this browser.</p>
+        </form>
+      </section>
+
+      <aside class="preview-panel" aria-label="Live bio-data preview">
+        <div class="preview-toolbar">
+          <label for="bio-template">Template</label>
+          <select id="bio-template" data-template-select>
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+          </select>
+          <button class="button button-secondary button-small" type="button" data-edit>Continue editing</button>
+          <button class="button button-secondary button-small print-action" type="button">Print</button>
+          <button class="button button-primary button-small pdf-action" type="button" title="Choose Save as PDF in the print dialog">Save as PDF</button>
+        </div>
+        <p class="pdf-help">For a PDF, choose <strong>Save as PDF</strong> in your browser's print destination.</p>
+
+        <article class="document document-biodata template-classic" data-document>
+          <header class="document-header">
+            <div class="document-portrait">
+              <div class="portrait-placeholder" data-photo-placeholder>BD</div>
+              <img alt="Profile photo" data-photo-preview hidden>
+            </div>
+            <div class="document-heading">
+              <p class="document-kicker">BIO-DATA</p>
+              <h2 data-preview-field="fullName">Your Name</h2>
+              <div class="document-contact">
+                <span data-preview-field="email">Email</span>
+                <span data-preview-field="phone">Phone</span>
+              </div>
+            </div>
+          </header>
+          <div class="document-body">
+            <section class="document-section">
+              <h3>Personal Details</h3>
+              <dl class="preview-details">
+                <div><dt>Date of birth</dt><dd data-preview-field="dob">Not provided</dd></div>
+                <div><dt>Gender</dt><dd data-preview-field="gender">Not provided</dd></div>
+                <div><dt>Nationality</dt><dd data-preview-field="nationality">Not provided</dd></div>
+                <div><dt>Marital status</dt><dd data-preview-field="maritalStatus">Not provided</dd></div>
+                <div><dt>Languages</dt><dd data-preview-field="languages">Not provided</dd></div>
+              </dl>
+            </section>
+            <section class="document-section">
+              <h3>Family Details</h3>
+              <dl class="preview-details">
+                <div><dt>Father</dt><dd data-preview-field="fatherName">Not provided</dd></div>
+                <div><dt>Mother</dt><dd data-preview-field="motherName">Not provided</dd></div>
+              </dl>
+            </section>
+            <section class="document-section">
+              <h3>Contact &amp; Address</h3>
+              <p class="pre-line" data-preview-field="address">Address will appear here.</p>
+            </section>
+            <section class="document-section">
+              <h3>Educational Details</h3>
+              <div data-preview-list="education"><p class="preview-empty">Add education details to see them here.</p></div>
+            </section>
+            <section class="document-section">
+              <h3>Declaration</h3>
+              <p>I declare that the information provided above is true and correct to the best of my knowledge.</p>
+              <p><strong>Place:</strong> <span data-preview-field="place">Not provided</span>
+                &nbsp; <strong>Date:</strong> <span data-preview-field="declarationDate">Not provided</span></p>
+              <p class="signature-line"><strong>Signature:</strong> <span data-preview-field="signature">Not provided</span></p>
+            </section>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span class="current-year"></span> Resume &amp; Bio-data Builder</p>
+      <p>BCSL504 Web Technology Lab</p>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
